@@ -1,0 +1,10 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd" >
+<suite name="DemoBlaze Functional Test Suite" parallel="false">
+    <test name="Functional and Negative Testing">
+        <classes>
+            <class name="com.praktikum.testing.otomation.tests.AuthenticationTest" />
+            <class name="com.praktikum.testing.otomation.tests.ProductCatalogTest" />
+            <class name="com.praktikum.testing.otomation.tests.PurchaseFlowTest" />
+        </classes>
+    </test>
+</suite>
