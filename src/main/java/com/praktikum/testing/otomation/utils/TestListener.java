@@ -16,6 +16,13 @@ public class TestListener implements ITestListener {
     private static ExtentReports extent = ExtentReportManager.getInstance();
     private static ThreadLocal<ExtentTest> test = new ThreadLocal<>();
 
+    // --- TAMBAHAN PENTING: METHOD INI WAJIB ADA ---
+    // Gunanya agar class Test (AuthenticationTest, dll) bisa menulis log langkah-langkah.
+    public static ExtentTest getTest() {
+        return test.get();
+    }
+    // ----------------------------------------------
+
     @Override
     public void onTestStart(ITestResult result) {
         ExtentTest extentTest = extent.createTest(result.getMethod().getMethodName());
@@ -35,8 +42,6 @@ public class TestListener implements ITestListener {
             test.get().log(Status.FAIL, "Test Failed: " + result.getThrowable());
 
             // LOGIKA REFLECTION (Mengambil driver dari BaseTest)
-            // Karena BaseTest ada di folder 'test' dan ini di 'main',
-            // kita wajib pakai Reflection murni seperti ini.
             WebDriver driver = null;
             try {
                 Object currentClass = result.getInstance();
@@ -44,7 +49,7 @@ public class TestListener implements ITestListener {
                 driverField.setAccessible(true);
                 driver = (WebDriver) driverField.get(currentClass);
             } catch (Exception e) {
-                // Diamkan saja atau log warning jika perlu
+                // Diamkan saja
             }
 
             // AMBIL SCREENSHOT
